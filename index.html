@@ -22,7 +22,15 @@
 @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:relative;top:0;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.top{padding:0 14px;height:60px}.brand{font-size:23px}.brand small{display:none}.actions .btn{padding:8px 9px;font-size:9px}.main{padding:18px 9px}.stage{padding:10px;min-height:0}.page{min-height:800px;padding:55px 35px}.workmeta{display:none}}
 @media(max-width:480px){.page{padding:45px 26px;min-height:700px}.doc-title{font-size:29px}.editor{font-size:16px}.page.columns-3 .editor{column-count:2}.worktitle{font-size:23px}}
 @media print{body{background:#fff}.top,.sidebar,.workhead,.status{display:none!important}.shell{display:block}.main{padding:0}.stage{padding:0;background:white;border:0;display:block;overflow:visible}.page{width:100%!important;min-height:0!important;box-shadow:none;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-after:page}.page:before{display:block!important}@page{margin:0}}
-</style></head>
+
+.ornament-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ornament-pick{min-height:47px;border:1px solid #e0d8cb;background:#fffefa;border-radius:4px;color:#514536;font:22px/1.1 "Cormorant Garamond",serif;display:grid;place-items:center;padding:5px}
+.ornament-pick:hover,.ornament-pick:focus{border-color:#946a4c;background:#f3ece1;outline:none}
+.ornament-pick small{display:block;font:8px Inter,sans-serif;color:#9b907f;margin-top:3px}
+.page .ornament{white-space:pre-wrap}
+.editor .folio-ornament{display:block;text-align:center;text-indent:0!important;letter-spacing:.18em;margin:1.2em 0;font-size:1.15em;break-inside:avoid}
+@media print{.page .ornament{break-inside:avoid}}
+\n</style></head>
 <body>
 <header class="top"><div class="brand"><span class="monogram">F</span> Folio <small>Historical document atelier</small></div><div class="actions"><button class="btn" id="newDoc">New document</button><button class="btn" id="export">Export HTML</button><button class="btn primary" id="print">Print / PDF ↗</button></div></header>
 <div class="shell"><aside class="sidebar">
@@ -48,7 +56,13 @@
 <div class="label" style="margin-top:15px">Ink</div><div class="swatches"><button class="swatch active" data-ink="#30291f" style="background:#30291f"></button><button class="swatch" data-ink="#292e3a" style="background:#292e3a"></button><button class="swatch" data-ink="#493a32" style="background:#493a32"></button><button class="swatch" data-ink="#493e22" style="background:#493e22"></button><button class="swatch" data-ink="#563c49" style="background:#563c49"></button><button class="swatch" data-ink="#244638" style="background:#244638"></button></div>
 </div>
 <div class="section"><p class="eyebrow">06 / Text tools</p><div class="tools"><button class="tool" data-cmd="bold"><b>Bold</b></button><button class="tool" data-cmd="italic"><i>Italic</i></button><button class="tool" data-cmd="underline"><u>Underline</u></button><button class="tool" data-cmd="justifyLeft">Left</button><button class="tool" data-cmd="justifyCenter">Centre</button><button class="tool" data-cmd="justifyFull">Justify</button><button class="tool" data-cmd="insertUnorderedList">List</button><button class="tool" id="heading">Heading</button><button class="tool" id="ornament">❧ Ornament</button><button class="tool" id="dropcap">Drop cap</button><button class="tool" id="divider">Rule</button></div></div>
-</aside>
+
+<div class="section ornament-library"><p class="eyebrow">07 / The ornament library</p><div class="label">Historical printer's flowers <span class="hint">Select to insert</span></div>
+<p class="font-note">A small collection of period-inspired typographic ornaments, arranged by visual tradition. These are text characters, so they remain editable and export with your document.</p>
+<div class="label" style="margin-top:13px">Collection</div><select class="select" id="ornamentGroup"><option value="medieval">Medieval · manuscript marks</option><option value="renaissance">Renaissance · printer's flowers</option><option value="baroque">17th century · baroque</option><option value="eighteenth">18th century · classical</option><option value="victorian">19th century · Victorian</option><option value="rules">Rules &amp; dividers</option></select>
+<div class="ornament-grid" id="ornamentGrid" aria-label="Ornament selection"></div>
+<div class="label" style="margin-top:14px">Page heading ornament</div><div class="three"><button class="choice" data-headorn="❧ ✠ ❧">Fleuron</button><button class="choice" data-headorn="✦ ❦ ✦">Floral</button><button class="choice" data-headorn="⁂">Asterism</button></div>
+</div>\n</aside>
 <main class="main"><div class="workhead"><div><h1 class="worktitle">The writing desk</h1><div class="worksub">Compose, arrange and give your words a historical setting.</div></div><div class="workmeta">Live typesetting · Folio studio</div></div>
 <div class="stage"><article class="page medieval columns-1" id="page"><header class="page-head"><div class="kicker" id="kicker">✠ &nbsp; IN NOMINE DOMINI &nbsp; ✠</div><h1 class="doc-title" id="docTitle">The Book of Hours</h1><div class="head-rule"></div><div class="doc-date" id="docDate">Anno Domini · 1428</div></header><div class="ornament" id="ornamentLine">❧ ✠ ❧</div><div class="editor" id="editor" contenteditable="true" spellcheck="true"><p>In the beginning of this account, let it be remembered that all things are held in the keeping of time, and that the written word preserveth what the passing years would otherwise take away.</p><p>Here beginneth the record of things observed, gathered faithfully by the hand of the scribe, in the hope that those who come after may find in these pages some small instruction, or perhaps a moment of wonder.</p><p>For wisdom is not found only in great matters, but oftentimes in the humble particulars of each day: the turning of a leaf, the course of a river, the light that falleth upon the stone walls at evening.</p><h2>Of the keeping of memory</h2><p>Let every line be set down with care, and every letter given room to breathe. Thus may the page become a vessel for thought, and the labour of the hand outlast the hour in which it was begun.</p></div></article></div>
 <div class="status"><span id="wordCount">0 words</span><span id="periodLabel">MEDIEVAL · A4 · ONE COLUMN</span><span>Click the page to write</span></div>
@@ -111,5 +125,19 @@ function updateCount(){let n=(editor.innerText.trim().match(/\S+/g)||[]).length;
 $('#print').onclick=()=>window.print();
 $('#newDoc').onclick=()=>{if(confirm('Start a new document? Your current text will be replaced.'))setEra(currentEra)};
 $('#export').onclick=()=>{let clone=document.documentElement.cloneNode(true);clone.querySelectorAll('script').forEach(s=>s.remove());let blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='folio-historical-document.html';a.click();URL.revokeObjectURL(url)};
-setEra('medieval');
+
+const ornamentCollections={
+ medieval:[['❦','Leaf fleuron'],['❧','Acanthus leaf'],['✠','Cross potent'],['✣','Cross pattée'],['✥','Crosslet'],['⁂','Asterism'],['۞','Rosette'],['❧ ❧','Paired leaves'],['✠ ❧ ✠','Sacred mark'],['☙','Reversed leaf'],['✤','Floral cross'],['❧ ✠ ❧','Codex divider']],
+ renaissance:[['❦','Printer’s flower'],['❧','Leaf'],['✤','Four-leaf flower'],['✥','Star flower'],['⁂','Asterism'],['✦','Four-point star'],['❧ ❦ ❧','Triple fleuron'],['✧','Fine star'],['✣','Cross flower'],['❖','Diamond'],['✺','Sun flower'],['— ❦ —','Rule with flower']],
+ baroque:[['❧','Baroque leaf'],['❦','Fleuron'],['✦','Star'],['✧','Fine star'],['⁂','Asterism'],['❖','Diamond'],['✥','Flower cross'],['✣','Rosette'],['❦ ✦ ❦','Symmetric flowers'],['— ✧ —','Star rule'],['✦ ❧ ✦','Leaf and star'],['❧ ❦ ❧','Decorative rule']],
+ eighteenth:[['❦','Classical fleuron'],['❧','Leaf ornament'],['✧','Small star'],['✦','Star'],['⁂','Asterism'],['❖','Diamond'],['✤','Flower'],['✣','Rosette'],['— ✦ —','Star rule'],['— ❦ —','Fleuron rule'],['✧ ❧ ✧','Light floral'],['❦ ❦ ❦','Repeated flower']],
+ victorian:[['❦','Victorian fleuron'],['❧','Leaf'],['✤','Floral mark'],['✥','Rosette'],['⁂','Asterism'],['✦','Star'],['❖','Diamond'],['✧','Fine star'],['❧ ✦ ❧','Leaf and star'],['✦ ❦ ✦','Flower and star'],['❦ ❧ ❦','Leaf repeat'],['— ❧ —','Ornamental rule']],
+ rules:[['────────','Hairline rule'],['════════','Heavy rule'],['━━━━━━','Bold rule'],['┄┄┄┄┄┄','Broken rule'],['· · · · ·','Dotted rule'],['⁂','Asterism'],['— ❦ —','Fleuron rule'],['— ✦ —','Star rule'],['✧ ─ ✧','Star-ended rule'],['❧ ─ ❧','Leaf-ended rule'],['═ ❦ ═','Double rule'],['✦ · ✦ · ✦','Star repeat']]
+};
+function renderOrnaments(){const grid=$('#ornamentGrid');grid.innerHTML='';(ornamentCollections[$('#ornamentGroup').value]||[]).forEach(([symbol,name])=>{const b=document.createElement('button');b.type='button';b.className='ornament-pick';b.title='Insert '+name;b.innerHTML='<span>'+symbol+'</span><small>'+name+'</small>';b.onclick=()=>insertOrnament(symbol);grid.append(b)})}
+function insertOrnament(symbol){editor.focus();const p=document.createElement('p');p.className='folio-ornament noindent';p.textContent=symbol;const sel=window.getSelection();if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode)){const range=sel.getRangeAt(0);range.deleteContents();range.insertNode(p);range.setStartAfter(p);range.collapse(true);sel.removeAllRanges();sel.addRange(range)}else editor.append(p);updateCount()}
+$('#ornamentGroup').onchange=renderOrnaments;
+document.querySelectorAll('[data-headorn]').forEach(b=>b.onclick=()=>{ $('#ornamentLine').textContent=b.dataset.headorn;document.querySelectorAll('[data-headorn]').forEach(x=>x.classList.toggle('active',x===b))});
+renderOrnaments();
+\nsetEra('medieval');
 </script></body></html>
